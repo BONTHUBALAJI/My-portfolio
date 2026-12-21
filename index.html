@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balaji Bonthu — Student developer · Python &amp; web</title>
+<meta name="description" content="Balaji Bonthu — student at Newton School of Technology (S-VYASA), Bengaluru. Learning Python and the web by building, with open-source contributions to a Python mini-projects repo.">
+<meta name="theme-color" content="#f6f3eb">
+<meta property="og:title" content="Balaji Bonthu — Student developer">
+<meta property="og:description" content="Learning Python and the web by building things, and contributing to open source.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a45d8'/%3E%3Cpath d='M6 16 26 7l-6 18-4-8-10-1Z' fill='%23fbfaf6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="header" id="header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="Balaji Bonthu, home">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M3 12 21 4l-5 16-4-7-9-1Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <span>Balaji Bonthu</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a class="nav-link" href="#work">Work</a>
+      <a class="nav-link" href="#about">About</a>
+      <a class="nav-link" href="#contact">Contact</a>
+    </nav>
+    <div class="header-right">
+      <span class="clock" aria-label="Local time">
+        <span class="sun" id="clockIcon" aria-hidden></span>
+        <span class="clock-city">Bengaluru</span>
+        <span class="clock-time" id="clockTime">--:--</span>
+      </span>
+      <a class="flat-btn" href="flat.html" title="Lay it flat (F)">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden><rect x="2" y="2.5" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M6 2.5v11M2 6.5h4" stroke="currentColor" stroke-width="1.4"/></svg>
+        <span class="flat-label">Lay it flat</span>
+        <kbd class="kbd">F</kbd>
+      </a>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="menu" id="mobile-menu" hidden>
+    <nav aria-label="Mobile">
+      <a class="menu-link" href="#work">Work</a>
+      <a class="menu-link" href="#about">About</a>
+      <a class="menu-link" href="#contact">Contact</a>
+    </nav>
+    <p class="pen">Learning by building, one project at a time.</p>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- 1. The desk -->
+  <section class="hero-track" id="hero" aria-label="Introduction">
+    <div class="hero-sticky">
+      <div class="desk" aria-hidden></div>
+
+      <a href="#about" class="id-wrap" data-desk="left" aria-label="About me">
+        <span class="strap"></span>
+        <span class="clip"></span>
+        <span class="id-card">
+          <span class="card-head">Newton School of Technology</span>
+          <span class="id-photo"><img src="assets/photo.jpg" alt=""></span>
+          <span class="card-name">Balaji Bonthu</span>
+          <span class="card-line">Student developer</span>
+          <span class="card-line">Python · HTML · CSS</span>
+        </span>
+      </a>
+
+      <a href="#work" class="stack" data-desk="right" aria-label="See my work">
+        <span class="stack-card"></span>
+        <span class="stack-card"></span>
+        <span class="stack-card stack-top">
+          <span class="stack-title">Work</span>
+          <span class="stack-sub">One thing I made</span>
+          <span class="pen stack-look">have a look</span>
+        </span>
+      </a>
+
+      <a href="#contact" class="pen-shape" data-desk="right" aria-label="Write me a letter">
+        <span class="pen-cap"></span>
+        <span class="pen-body"></span>
+        <span class="pen-tip"></span>
+      </a>
+
+      <div class="note" data-desk="low">
+        <p class="pen">psst!<br>click the things on my desk to find your way</p>
+        <svg width="44" height="24" viewBox="0 0 44 24" aria-hidden><path d="M2 4c10 14 24 16 38 10m0 0-7-6m7 6-8 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </div>
+
+      <div class="sheet-stage">
+        <div class="sheet" data-sheet>
+          <div class="sheet-base grid-paper"></div>
+          <div class="flap" data-flap="l"><div class="face grid-paper"></div><div class="back"></div></div>
+          <div class="flap flap-r" data-flap="r"><div class="face grid-paper"></div><div class="back"></div></div>
+
+          <div class="sheet-content" data-sheet-content>
+            <span class="sheet-meta">Portfolio, 2026</span>
+            <p class="pen sheet-hi">hi, I'm</p>
+            <h1 class="sheet-name"><span>Balaji</span><span class="underline">Bonthu</span></h1>
+            <p class="sheet-tag">Learning by building, one project at a time.</p>
+            <svg class="doodle" viewBox="0 0 260 90" aria-hidden>
+              <path d="M4 80c30-4 52-26 84-22s46 22 78 8 40-42 60-50" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 6" stroke-linecap="round"/>
+              <path d="m216 22 22-10-8 22-4-8-10-4Z" fill="#fff" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            </svg>
+            <span class="sheet-city">Bengaluru, India</span>
+            <span class="pen sheet-fold" data-hint>scroll to fold me ↓</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="plane-shadow" data-plane-shadow aria-hidden></div>
+      <div class="plane" data-plane aria-hidden>
+        <svg viewBox="0 0 320 320" fill="none">
+          <defs>
+            <pattern id="pp-grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" stroke="rgba(42,69,216,0.16)" stroke-width="0.8"/></pattern>
+            <linearGradient id="pp-shade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#c9c2b2" stop-opacity="0.55"/></linearGradient>
+          </defs>
+          <path d="M300 20 150 170 186 196Z" fill="#e4dfd3" stroke="#b7b0a1" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M300 20 150 170 128 240 170 210Z" fill="#d8d2c4" stroke="#a9a293" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M300 20 20 160 150 170Z" fill="#fbfaf6"/>
+          <path d="M300 20 20 160 150 170Z" fill="url(#pp-grid)"/>
+          <path d="M300 20 20 160 150 170Z" fill="url(#pp-shade)" stroke="#a9a293" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M300 20 150 170" stroke="#8d8676" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M262 52 70 158" stroke="rgba(42,69,216,0.35)" stroke-width="1" stroke-dasharray="3 5"/>
+        </svg>
+      </div>
+
+      <p class="kinetic" data-kinetic>
+        <span class="k-line" aria-hidden><span data-word class="k-word">every</span><span data-word class="k-word">idea</span><span data-word class="k-word">starts</span><span data-word class="k-word">flat.</span></span>
+        <span class="k-line" aria-hidden><span data-word class="k-word">fold</span><span data-word class="k-word">it</span><span data-word class="k-word">with</span><span data-word class="k-word">care</span><span data-word class="k-word strong">and</span><span data-word class="k-word strong">it</span><span data-word class="k-word strong">flies.</span></span>
+      </p>
+
+      <div class="fade-to-page" data-fade aria-hidden></div>
+    </div>
+  </section>
+
+  <!-- 2. Statement -->
+  <section class="statement" id="statement" aria-label="What I do">
+    <svg class="statement-svg" viewBox="0 0 1200 760" preserveAspectRatio="none" aria-hidden>
+      <defs><mask id="trail-mask" maskUnits="userSpaceOnUse"><path id="trailReveal" fill="none" stroke="#fff" stroke-width="24"/></mask></defs>
+      <path id="trailPath" d="M40 700 C 20 560, 10 380, 70 250 S 250 40, 470 60 S 760 160, 860 120 S 1080 30, 1160 90" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 14" vector-effect="non-scaling-stroke" mask="url(#trail-mask)"/>
+    </svg>
+    <div class="statement-plane" id="statementPlane" aria-hidden>
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none"><path d="M3 12 21 4l-5 16-4-7-9-1Z" fill="currentColor"/></svg>
+    </div>
+    <div class="wrap">
+      <h2 class="statement-headline">I build <span class="mark mark-yellow">web pages</span>, <span class="mark mark-pink">Python tools</span>, and <span class="mark mark-mint">open-source contributions</span>.</h2>
+      <hr class="statement-rule">
+      <p class="statement-sub">Student at Newton School of Technology (S-VYASA), Bengaluru.</p>
+    </div>
+  </section>
+
+  <!-- 3. Work -->
+  <section id="work" class="work" aria-labelledby="work-title">
+    <div class="work-sticky">
+      <div class="wrap work-grid">
+        <div class="work-left">
+          <h2 id="work-title" class="section-title">Work</h2>
+          <div class="list-wrap">
+            <ol class="work-list">
+              <li>
+                <a class="work-row" data-active="true" href="work/python-mini-projects.html">
+                  <span class="row-name"><span class="swipe" aria-hidden></span><span class="row-text">Python Mini Projects</span></span>
+                  <span class="row-kind">Open source</span>
+                </a>
+              </li>
+            </ol>
+            <div class="rail" aria-hidden>
+              <span class="rail-plane">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M3 12 21 4l-5 16-4-7-9-1Z" fill="currentColor"/></svg>
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="work-right">
+          <p class="pen counter">sheet 1 of 1</p>
+          <div class="pile">
+            <a class="proj-sheet grid-paper" href="work/python-mini-projects.html" data-state="on" aria-label="Python Mini Projects: five open-source contribution rounds to a Python projects repo. Open the project.">
+              <span class="tape" style="background:#f7d046"></span>
+              <span class="sheet-kind">Open source, 2026</span>
+              <span class="art">
+                <svg viewBox="0 0 400 260" role="img" aria-label="Sketch of five pull-request sheets linked by a branch line">
+                  <g fill="none" stroke="#2a45d8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M60 130h280" stroke-dasharray="2 8"/>
+                  </g>
+                  <g font-family="Kalam, cursive" fill="#2a45d8">
+                    <g transform="rotate(-4 80 140)"><rect x="34" y="96" width="78" height="92" fill="#fbfaf6" stroke="#2a45d8" stroke-width="2"/><text x="48" y="124" font-size="17">F1</text><path d="M48 138h48M48 152h36M48 166h44" stroke="#2a45d8" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/></g>
+                    <g transform="rotate(3 160 120)"><rect x="114" y="68" width="78" height="92" fill="#fbfaf6" stroke="#2a45d8" stroke-width="2"/><text x="128" y="96" font-size="17">F2</text><path d="M128 110h48M128 124h36M128 138h44" stroke="#2a45d8" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/></g>
+                    <g transform="rotate(-2 240 130)"><rect x="194" y="86" width="78" height="92" fill="#fbfaf6" stroke="#2a45d8" stroke-width="2"/><text x="208" y="114" font-size="17">F3</text><path d="M208 128h48M208 142h36M208 156h44" stroke="#2a45d8" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/></g>
+                    <g transform="rotate(4 320 118)"><rect x="274" y="70" width="78" height="92" fill="#fbfaf6" stroke="#2a45d8" stroke-width="2"/><text x="288" y="98" font-size="17">F4</text><path d="M288 112h48M288 126h36M288 140h44" stroke="#2a45d8" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/></g>
+                    <g transform="rotate(-3 200 210)"><rect x="154" y="164" width="92" height="56" fill="#fbfaf6" stroke="#2a45d8" stroke-width="2"/><text x="196" y="190" font-size="17" text-anchor="middle">F5</text><text x="200" y="242" font-size="19" text-anchor="middle">five rounds, one repo</text></g>
+                  </g>
+                </svg>
+              </span>
+              <span class="proj-name">Python Mini Projects</span>
+              <span class="proj-summary">Five open-source rounds: docs, tests and small fixes to a Python projects repo.</span>
+              <span class="pen open-line">click the sheet to open it</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phones -->
+    <div class="wrap work-mobile">
+      <h2 class="section-title">Work</h2>
+      <a class="m-card" href="work/python-mini-projects.html">
+        <span class="m-head">
+          <span class="mark m-name" style="background-image:linear-gradient(rgba(247,208,70,0.55),rgba(247,208,70,0.55))">Python Mini Projects</span>
+          <span class="row-kind">Open source</span>
+        </span>
+        <span class="m-sheet grid-paper">
+          <span class="tape" style="background:#f7d046"></span>
+          <svg viewBox="0 0 400 260" role="img" aria-label="Sketch of five pull-request sheets">
+            <g fill="none" stroke="#2a45d8" stroke-width="2.2"><path d="M60 130h280" stroke-dasharray="2 8"/></g>
+            <g font-family="Kalam, cursive" fill="#2a45d8" font-size="18">
+              <rect x="40" y="96" width="70" height="70" fill="#fbfaf6" stroke="#2a45d8" stroke-width="2"/><text x="54" y="138">F1</text>
+              <rect x="120" y="76" width="70" height="70" fill="#fbfaf6" stroke="#2a45d8" stroke-width="2"/><text x="134" y="118">F2</text>
+              <rect x="200" y="96" width="70" height="70" fill="#fbfaf6" stroke="#2a45d8" stroke-width="2"/><text x="214" y="138">F3</text>
+              <rect x="280" y="76" width="70" height="70" fill="#fbfaf6" stroke="#2a45d8" stroke-width="2"/><text x="294" y="118">F4</text>
+              <rect x="150" y="176" width="70" height="46" fill="#fbfaf6" stroke="#2a45d8" stroke-width="2"/><text x="172" y="206">F5</text>
+            </g>
+          </svg>
+          <span class="proj-summary">Five open-source rounds: docs, tests and small fixes to a Python projects repo.</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 4. About -->
+  <section id="about" class="about" aria-labelledby="about-title">
+    <div class="wrap about-head">
+      <h2 id="about-title" class="section-title about-title">About me</h2>
+      <p class="pen about-hint">this is my desk. pick things up and move them around</p>
+    </div>
+
+    <div class="wrap desk-board">
+      <div class="item notebook" data-draggable data-rotate="-1.2" tabindex="0" role="group" aria-label="Note: hello. Use arrow keys to move it.">
+        <p class="pen hello">hello!</p>
+        <p class="para">I'm Balaji, a student at <span class="mark mark-yellow">Newton School of Technology (S-VYASA)</span>, Bengaluru, learning by building things with Python and the web.</p>
+        <p class="para">I like getting the details right: testing edge cases, checking how things work, and <span class="mark mark-yellow">writing down what I find</span>.</p>
+        <p class="para">Off the screen I'm on the <span class="mark mark-yellow">cricket, volleyball and kabaddi</span> courts.</p>
+        <p class="pen sign">Balaji</p>
+      </div>
+
+      <div class="item polaroid" data-draggable data-rotate="3" tabindex="0" role="group" aria-label="Photo of Balaji. Use arrow keys to move it.">
+        <span class="tape-pink" aria-hidden></span>
+        <span class="photo"><img src="assets/photo.jpg" alt="Balaji Bonthu" draggable="false"></span>
+        <span class="pen caption">Bengaluru, 2026</span>
+      </div>
+
+      <div class="item sticky pink" data-draggable data-rotate="-3" tabindex="0" role="group" aria-label="Note: what I study. Use arrow keys to move it.">
+        Studying at <b>Newton School of Technology (S-VYASA)</b>
+      </div>
+
+      <div class="item sticky yellow" data-draggable data-rotate="4" tabindex="0" role="group" aria-label="Note: where I'm from. Use arrow keys to move it.">
+        From <b>Amalapuram</b>, living in <b>Bengaluru</b>
+      </div>
+
+      <div class="item sticky mint" data-draggable data-rotate="-2" tabindex="0" role="group" aria-label="Note: sports. Use arrow keys to move it.">
+        On the court: <b>cricket</b>, <b>volleyball</b> and <b>kabaddi</b>
+      </div>
+
+      <div class="item legal" data-draggable data-rotate="-2.5" tabindex="0" role="group" aria-label="List: learning now. Use arrow keys to move it.">
+        <p class="legal-title">Learning now</p>
+        <ul>
+          <li>Python</li>
+          <li>HTML and HTML5</li>
+          <li>CSS</li>
+          <li>Git and GitHub</li>
+        </ul>
+      </div>
+
+      <div class="item ticket" data-draggable data-rotate="-4" tabindex="0" role="group" aria-label="Ticket: next stop. Use arrow keys to move it.">
+        <span class="ticket-main">
+          <span class="ticket-small">Admit one</span>
+          <span class="ticket-title">FIRST INTERNSHIP</span>
+          <span class="ticket-small">Build, ship, contribute</span>
+        </span>
+        <span class="pen ticket-stub">next<br>stop</span>
+      </div>
+
+      <div class="item sticker" data-draggable data-rotate="8" tabindex="0" role="group" aria-label="Sticker: Python Mini Projects. Use arrow keys to move it.">
+        <a class="sticker-link" href="work/python-mini-projects.html">
+          <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden>
+            <circle cx="32" cy="32" r="26" fill="#2a45d8"/>
+            <path d="M25 22c0-3 3-5 7-5s7 2 7 5v8h-8c-5 0-9 3-9 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+            <path d="M39 42c0 3-3 5-7 5s-7-2-7-5v-8h8c5 0 9-3 9-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <span class="pen">F1–F5!</span>
+        </a>
+      </div>
+
+      <span class="trail-plane" aria-hidden>
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M3 12 21 4l-5 16-4-7-9-1Z" fill="currentColor"/></svg>
+      </span>
+    </div>
+
+    <!-- 5. Timeline -->
+    <div class="wrap timeline" id="timeline">
+      <div class="timeline-head">
+        <h3 class="section-title timeline-title">The flight so far</h3>
+        <p class="pen about-hint">click the mat to make some wind</p>
+      </div>
+
+      <div class="tl-board" id="tlBoard">
+        <svg class="tl-path" viewBox="0 0 100 560" preserveAspectRatio="none" aria-hidden>
+          <polyline points="9,120 29,320 49,120 69,320 89,120" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="3" stroke-dasharray="0 10" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <ol class="tl-list">
+          <li class="tl-slot" style="--left:0%;--top:30px;--tilt:-3deg">
+            <article class="tl-card" data-card>
+              <span class="tab" style="background:#f7d046" aria-hidden></span>
+              <p class="tl-top"><span class="pen">Now</span><span class="stamp done">NOW</span></p>
+              <h4 class="tl-title">At Newton School of Technology</h4>
+              <p class="tl-text">Studying in Bengaluru with S-VYASA, and building things alongside.</p>
+            </article>
+          </li>
+          <li class="tl-slot" style="--left:20%;--top:230px;--tilt:2.5deg">
+            <article class="tl-card" data-card>
+              <span class="tab" style="background:#7aa7ff" aria-hidden></span>
+              <p class="tl-top"><span class="pen">Aug 2026</span><span class="stamp done">DONE</span></p>
+              <h4 class="tl-title">Started building with Python</h4>
+              <p class="tl-text">First scripts and small projects on GitHub: training and profile-card.</p>
+            </article>
+          </li>
+          <li class="tl-slot" style="--left:40%;--top:30px;--tilt:-1.5deg">
+            <article class="tl-card" data-card>
+              <span class="tab" style="background:#ef6b4a" aria-hidden></span>
+              <p class="tl-top"><span class="pen">Nov 2026</span><span class="stamp done">DONE</span></p>
+              <h4 class="tl-title">Built digital_detective-8486</h4>
+              <p class="tl-text">A set of missions covering computer basics, the terminal, the OS and networking.</p>
+            </article>
+          </li>
+          <li class="tl-slot" style="--left:60%;--top:230px;--tilt:3deg">
+            <article class="tl-card" data-card>
+              <span class="tab" style="background:#7fd6b0" aria-hidden></span>
+              <p class="tl-top"><span class="pen">Dec 2026</span><span class="stamp done">DONE</span></p>
+              <h4 class="tl-title">Open-source rounds F1 to F5</h4>
+              <p class="tl-text">Five rounds in the Python Mini Projects repo: docs, edge-case checks and small fixes.</p>
+            </article>
+          </li>
+          <li class="tl-slot" style="--left:80%;--top:30px;--tilt:-2.5deg">
+            <article class="tl-card" data-card>
+              <span class="tab" style="background:#f39ac0" aria-hidden></span>
+              <p class="tl-top"><span class="pen">Next</span><span class="stamp next">NEXT</span></p>
+              <h4 class="tl-title">Next stop: first internship</h4>
+              <p class="tl-text">Keep contributing to open source, and get better at Python and web development.</p>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Contact -->
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-grid">
+      <div class="contact-left">
+        <p class="pen contact-kicker">last stop</p>
+        <h2 id="contact-title" class="contact-title">Write me<br>a letter.</h2>
+        <p class="contact-lede">Every project starts as a flat idea. Let's fold the next one together.</p>
+        <hr class="contact-rule">
+        <p class="contact-small">Or write to me directly</p>
+        <div class="email-row">
+          <a href="mailto:balajibonthu32@gmail.com" class="email">balajibonthu32@gmail.com</a>
+          <button type="button" class="copy" id="copyBtn">Copy address</button>
+        </div>
+        <div class="socials">
+          <a href="https://github.com/BONTHUBALAJI" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden>↗</span></a>
+        </div>
+      </div>
+
+      <form class="post" id="letterForm" novalidate>
+        <div class="letter" id="letterSheet">
+          <p class="pen dear">Dear Balaji,</p>
+          <label class="visually-hidden" for="letter-message">Your message</label>
+          <textarea id="letter-message" class="pen letter-message" placeholder="I saw your work and wanted to say…" rows="4"></textarea>
+          <p class="pen from">
+            <label for="letter-from">from,</label>
+            <input id="letter-from" class="pen" placeholder="your name" autocomplete="name">
+          </p>
+        </div>
+
+        <div class="envelope">
+          <span class="env-flap" aria-hidden></span>
+          <span class="airmail" aria-hidden>PAR AVION<br>BY AIR MAIL</span>
+          <span class="stamp" aria-hidden>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M3 12 21 4l-5 16-4-7-9-1Z" fill="currentColor"/></svg>
+            <span>₹5</span>
+          </span>
+          <span class="postmark" aria-hidden><span>BENGALURU</span><span id="pmDate"></span></span>
+          <p class="pen address">Balaji Bonthu<br>Bengaluru, India</p>
+          <div class="send-row">
+            <button type="submit" class="send">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M3 12 21 4l-5 16-4-7-9-1Z" fill="currentColor"/></svg>
+              Fold and send
+            </button>
+            <span class="send-note" id="sendNote">Opens your mail app with this letter inside.</span>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <svg class="torn" viewBox="0 0 1440 24" preserveAspectRatio="none" aria-hidden>
+    <path d="M0 24V9l24 3 18-5 30 4 22-6 26 7 20-4 34 3 16-6 28 5 24-2 20 5 30-7 22 4 26-3 18 6 30-5 24 2 22-4 28 6 20-5 30 3 16-4 26 5 24-6 20 4 32-2 18 5 26-6 22 3 30-2 20 5 24-7 28 4 18-2 26 5 22-4 30 3 20-5 24 6 28-4 16 2 30-5 22 4 26-2 20 6 28-6 24 3 18-2 30 5 22-4 26 3 24-5 20 6 28-4 22 2 30-5 18 4 26-3 22 5 24-2V24Z" fill="currentColor"/>
+  </svg>
+  <div class="wrap">
+    <div class="title-block" role="group" aria-label="Title block">
+      <div class="cell title-cell"><span class="label">Title</span><strong>Portfolio of Balaji Bonthu</strong></div>
+      <div class="cell"><span class="label">Drawn by</span>Balaji Bonthu</div>
+      <div class="cell"><span class="label">Sheet</span><span id="sheetName">Home</span></div>
+      <div class="cell wide"><span class="label">Write to</span><a class="foot-link" href="mailto:balajibonthu32@gmail.com">balajibonthu32@gmail.com</a></div>
+      <div class="cell"><span class="label">Elsewhere</span><span class="row-gap"><a class="foot-link" href="https://github.com/BONTHUBALAJI" target="_blank" rel="noopener noreferrer">GitHub</a></span></div>
+      <div class="cell"><span class="label">Location</span>Bengaluru, India</div>
+      <div class="cell wide"><span class="label">Built with</span>HTML, CSS, GSAP and Lenis</div>
+      <div class="cell"><span class="label">Scale</span>1 : 1</div>
+      <div class="cell"><span class="label">Date</span>2026</div>
+    </div>
+    <div class="foot-bottom">
+      <p class="pen">thanks for reading all the way down</p>
+      <a href="#main" class="foot-link" id="toTop">Back to the top</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
