@@ -4,6 +4,7 @@ import type {
   GitHubActivityItem,
   GitHubRateLimitInfo,
   GitHubRepoRaw,
+  GitHubTaskPR,
   GitHubUserProfile,
   PortfolioProject,
   ProjectCategory,
@@ -11,7 +12,7 @@ import type {
 
 const API_BASE = 'https://api.github.com';
 const CACHE_TTL_MS = 5 * 60 * 1000;
-const STORAGE_PREFIX = 'bb_portfolio_gh_v1';
+const STORAGE_PREFIX = 'bb_portfolio_gh_v2';
 
 interface CachedEntry<T> {
   timestamp: number;
@@ -22,6 +23,7 @@ interface CachedEntry<T> {
 export interface GitHubSyncBundle {
   user: GitHubUserProfile | null;
   projects: PortfolioProject[];
+  taskPRs: GitHubTaskPR[];
   activity: GitHubActivityItem[];
   languageTotals: { language: string; bytesOrRepos: number; percentage: number }[];
   rateLimit: GitHubRateLimitInfo;
@@ -164,6 +166,41 @@ export function transformRepo(repo: GitHubRepoRaw, username: string): PortfolioP
   };
 }
 
+function extractTaskPRs(
+  rawPulls: Record<string, unknown>[],
+  username: string,
+  repoFullName: string
+): GitHubTaskPR[] {
+  const lowerUser = username.toLowerCase();
+  const items: GitHubTaskPR[] = [];
+
+  for (const pr of rawPulls) {
+    const userObj = pr.user as { login?: string } | undefined;
+    if (!userObj?.login || userObj.login.toLowerCase() !== lowerUser) continue;
+
+    const title = String(pr.title ?? '');
+    const body = String(pr.body ?? '');
+    const match = `${title} ${body}`.match(/\b(F[1-5])(?:-\d+)?\b/i);
+    if (!match) continue;
+
+    items.push({
+      id: Number(pr.id ?? 0),
+      number: Number(pr.number ?? 0),
+      taskCode: match[1].toUpperCase(),
+      title,
+      body: body.trim(),
+      state: String(pr.state ?? 'open'),
+      mergedAt: pr.merged_at ? String(pr.merged_at) : null,
+      htmlUrl: String(pr.html_url ?? ''),
+      repoFullName,
+      updatedAt: String(pr.updated_at ?? ''),
+      createdAt: String(pr.created_at ?? ''),
+    });
+  }
+
+  return items.sort((a, b) => a.taskCode.localeCompare(b.taskCode));
+}
+
 function summarizeEvent(event: Record<string, unknown>): GitHubActivityItem | null {
   const id = String(event.id ?? '');
   const type = String(event.type ?? 'Event');
@@ -283,9 +320,10 @@ export async function fetchGitHubSyncBundle(
   }
 
   const headers = buildHeaders();
+  const taskRepo = PROFILE.taskSourceRepo;
 
   try {
-    const [userRes, reposRes, eventsRes] = await Promise.all([
+    const [userRes, reposRes, eventsRes, pullsRes] = await Promise.all([
       fetch(`${API_BASE}/users/${encodeURIComponent(username)}`, { headers }),
       fetch(
         `${API_BASE}/users/${encodeURIComponent(username)}/repos?per_page=100&sort=updated&type=owner`,
@@ -294,6 +332,10 @@ export async function fetchGitHubSyncBundle(
       fetch(`${API_BASE}/users/${encodeURIComponent(username)}/events/public?per_page=20`, {
         headers,
       }),
+      fetch(
+        `${API_BASE}/repos/${taskRepo}/pulls?state=all&per_page=100`,
+        { headers }
+      ),
     ]);
 
     if (reposRes.status === 403 || reposRes.status === 429) {
@@ -319,10 +361,13 @@ export async function fetchGitHubSyncBundle(
     const user: GitHubUserProfile | null = userRes.ok ? await userRes.json() : null;
     const rawRepos: GitHubRepoRaw[] = await reposRes.json();
     const rawEvents: Record<string, unknown>[] = eventsRes.ok ? await eventsRes.json() : [];
+    const rawPulls: Record<string, unknown>[] = pullsRes.ok ? await pullsRes.json() : [];
 
     const projects = rawRepos
       .map((r) => transformRepo(r, username))
       .sort((a, b) => new Date(b.pushedAt).getTime() - new Date(a.pushedAt).getTime());
+
+    const taskPRs = extractTaskPRs(rawPulls, username, taskRepo);
 
     const activity = rawEvents
       .map(summarizeEvent)
@@ -333,6 +378,7 @@ export async function fetchGitHubSyncBundle(
     const bundle: GitHubSyncBundle = {
       user,
       projects,
+      taskPRs,
       activity,
       languageTotals: computeLanguageBreakdown(projects),
       rateLimit,

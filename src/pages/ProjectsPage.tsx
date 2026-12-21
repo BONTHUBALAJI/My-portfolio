@@ -4,6 +4,7 @@ import { useGitHubData } from '@/hooks/useGitHubData';
 import { PROFILE } from '@/config/profile';
 import type { ProjectCategory, ProjectSortOption } from '@/types';
 import { ProjectCard } from '@/components/projects/ProjectCard';
+import { TaskPRCard } from '@/components/projects/TaskPRCard';
 import { PageTransition } from '@/components/layout/PageTransition';
 
 const CATEGORIES: ProjectCategory[] = [
@@ -87,6 +88,24 @@ export function ProjectsPage() {
             Refresh GitHub
           </button>
         </header>
+
+        {!loading && data?.taskPRs && data.taskPRs.length > 0 && (
+          <section className="mt-10">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-mono text-xs uppercase tracking-wider text-electric">
+                Tasks F1–F5 · Live GitHub Pull Requests ({PROFILE.taskSourceRepo})
+              </h2>
+              <span className="font-mono text-xs text-muted-ink">
+                {data.taskPRs.length} tasks synced
+              </span>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {data.taskPRs.map((task) => (
+                <TaskPRCard key={task.id} task={task} />
+              ))}
+            </div>
+          </section>
+        )}
 
         {!loading && featured.length > 0 && (
           <section className="mt-10">

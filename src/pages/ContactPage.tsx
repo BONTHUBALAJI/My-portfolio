@@ -169,6 +169,9 @@ export function ContactPage() {
                 Location
               </div>
               <p className="mt-2 text-sm font-medium text-primary-ink">{PROFILE.location}</p>
+              <p className="mt-1 text-xs text-muted-ink">
+                Hometown: {PROFILE.hometown} · {PROFILE.college}
+              </p>
             </div>
           </div>
 

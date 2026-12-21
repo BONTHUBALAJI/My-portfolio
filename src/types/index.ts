@@ -70,6 +70,20 @@ export interface PortfolioProject {
   defaultBranch: string;
 }
 
+export interface GitHubTaskPR {
+  id: number;
+  number: number;
+  taskCode: string;
+  title: string;
+  body: string;
+  state: string;
+  mergedAt: string | null;
+  htmlUrl: string;
+  repoFullName: string;
+  updatedAt: string;
+  createdAt: string;
+}
+
 export interface GitHubActivityItem {
   id: string;
   type: string;

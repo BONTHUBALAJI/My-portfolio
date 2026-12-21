@@ -90,38 +90,40 @@ export function InteractiveTerminal({
           {
             kind: 'output',
             text: [
-              `Name:        ${PROFILE.name}`,
-              `Education:   ${PROFILE.education.degree}`,
-              `Institution: ${PROFILE.education.institution}`,
-              `Location:    ${PROFILE.location} (from ${PROFILE.hometown})`,
-              `Focus:       ${PROFILE.positioning}`,
+              `Name:       ${PROFILE.name}`,
+              `College:    ${PROFILE.college}`,
+              `Studying:   ${PROFILE.studying.join(', ')}`,
+              `City:       ${PROFILE.location} (Hometown: ${PROFILE.hometown})`,
+              `Sports:     ${PROFILE.sportsInterests.join(', ')}`,
+              `Focus:      ${PROFILE.positioning}`,
             ].join('\n'),
           },
         ]);
         break;
 
       case 'projects': {
-        if (!data || data.projects.length === 0) {
-          append([
-            {
-              kind: 'output',
-              text: data
-                ? `No public repositories returned for @${PROFILE.githubUsername} yet.`
-                : 'GitHub repositories are still syncing...',
-            },
-          ]);
+        if (!data) {
+          append([{ kind: 'output', text: 'GitHub data is still syncing...' }]);
         } else {
-          const list = data.projects
-            .slice(0, 8)
+          const taskLines = data.taskPRs.map(
+            (t) => `  • [${t.taskCode} PR #${t.number}] ${t.title} (${t.state})`
+          );
+          const repoLines = data.projects
+            .slice(0, 6)
             .map(
               (p) =>
-                `  • ${p.name} [${p.language ?? 'Text'}] ★${p.stars} — ${p.description.slice(0, 72)}`
-            )
-            .join('\n');
+                `  • ${p.name} [${p.language ?? 'Text'}] ★${p.stars} — ${p.description.slice(0, 64)}`
+            );
           append([
             {
               kind: 'output',
-              text: `Public GitHub Repositories (${data.projects.length} total):\n${list}\nTip: run "goto projects" to open the explorer.`,
+              text: [
+                taskLines.length > 0 ? `Tasks F1–F5 (${PROFILE.taskSourceRepo}):\n${taskLines.join('\n')}` : '',
+                `Public GitHub Repositories (${data.projects.length} total):\n${repoLines.join('\n')}`,
+                'Tip: run "goto projects" to open the explorer.',
+              ]
+                .filter(Boolean)
+                .join('\n\n'),
             },
           ]);
         }
@@ -256,7 +258,7 @@ export function InteractiveTerminal({
         <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
           <div className="flex items-center gap-2 font-mono text-xs text-ink-muted">
             <TerminalIcon className="h-4 w-4 text-electric" />
-            <span>bontu-balaji — portfolio-cli</span>
+            <span>balaji-bonthu — portfolio-cli</span>
           </div>
           <button
             type="button"

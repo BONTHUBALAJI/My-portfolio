@@ -24,6 +24,7 @@ import { loadLearningEntries } from '@/data/learning';
 import { Reveal } from '@/components/common/Reveal';
 import { PlaceholderBadge } from '@/components/common/PlaceholderBadge';
 import { ProjectCard } from '@/components/projects/ProjectCard';
+import { TaskPRCard } from '@/components/projects/TaskPRCard';
 import { PageTransition } from '@/components/layout/PageTransition';
 
 const NeuralLatticeScene = lazy(
@@ -108,7 +109,7 @@ export function HomePage({ onOpenTerminal }: { onOpenTerminal: () => void }) {
             )}
 
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-electric">
-              {PROFILE.name} · {PROFILE.education.specialization}
+              {PROFILE.name} · {PROFILE.college}
             </p>
 
             <h1 className="mt-4 text-4xl font-semibold tracking-tight text-primary-ink sm:text-5xl lg:text-6xl">
@@ -206,10 +207,13 @@ export function HomePage({ onOpenTerminal }: { onOpenTerminal: () => void }) {
             <div className="space-y-4 text-sm leading-relaxed text-muted-ink sm:text-base lg:col-span-7">
               <p>{PROFILE.positioning}</p>
               <p>
-                Pursuing <span className="text-primary-ink">{PROFILE.education.degree}</span> at{' '}
-                <span className="text-primary-ink">{PROFILE.education.institution}</span>, I focus
-                on understanding systems from first principles—combining Python, algorithmic problem
-                solving, statistical thinking, and modern web engineering.
+                I&apos;m {PROFILE.name}, a student at{' '}
+                <span className="text-primary-ink">{PROFILE.college}</span> in{' '}
+                <span className="text-primary-ink">{PROFILE.location}</span> (originally from{' '}
+                {PROFILE.hometown}). Currently studying{' '}
+                <span className="text-primary-ink">{PROFILE.studying.join(', ')}</span> while
+                exploring AI, Machine Learning, and Quantitative Research. Off the screen, I enjoy{' '}
+                {PROFILE.sportsInterests.join(', ').toLowerCase()}.
               </p>
               <Link
                 to="/about"
@@ -268,14 +272,14 @@ export function HomePage({ onOpenTerminal }: { onOpenTerminal: () => void }) {
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="font-mono text-xs uppercase tracking-widest text-electric">
-                03 / Featured Projects
+                03 / Featured Projects · Tasks F1–F5
               </p>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight text-primary-ink sm:text-3xl">
                 Live from GitHub
               </h2>
             </div>
             <Link to="/projects" className="text-sm font-medium text-electric hover:underline">
-              Explore all repositories →
+              Explore all tasks & repositories →
             </Link>
           </div>
 
@@ -297,24 +301,33 @@ export function HomePage({ onOpenTerminal }: { onOpenTerminal: () => void }) {
                 Retry GitHub sync
               </button>
             </div>
-          ) : fallbackProjects.length === 0 ? (
-            <div className="surface-card rounded-2xl p-6 text-sm text-muted-ink">
-              Public non-empty repositories pushed to{' '}
-              <a
-                href={PROFILE.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-electric underline"
-              >
-                @{PROFILE.githubUsername}
-              </a>{' '}
-              will appear here automatically.
-            </div>
           ) : (
-            <div className="grid gap-5 md:grid-cols-3">
-              {fallbackProjects.map((project) => (
-                <ProjectCard key={project.id} project={project} />
-              ))}
+            <div className="space-y-8">
+              {data?.taskPRs && data.taskPRs.length > 0 && (
+                <div>
+                  <p className="mb-3 font-mono text-xs uppercase tracking-wider text-muted-ink">
+                    Tasks F1–F5 ({PROFILE.taskSourceRepo})
+                  </p>
+                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {data.taskPRs.map((task) => (
+                      <TaskPRCard key={task.id} task={task} />
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {fallbackProjects.length > 0 && (
+                <div>
+                  <p className="mb-3 font-mono text-xs uppercase tracking-wider text-muted-ink">
+                    Repositories (@{PROFILE.githubUsername})
+                  </p>
+                  <div className="grid gap-5 md:grid-cols-3">
+                    {fallbackProjects.map((project) => (
+                      <ProjectCard key={project.id} project={project} />
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </Reveal>
